@@ -13,7 +13,7 @@ IconData conflictIcon(ConflictType t) => switch (t) {
   ConflictType.section => Icons.groups_rounded,
 };
 
-/// Every teacher, room and section conflict, found by the database.
+// Conflicts page
 class ConflictsPage extends StatefulWidget {
   const ConflictsPage({super.key});
 

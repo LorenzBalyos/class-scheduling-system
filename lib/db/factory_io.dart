@@ -4,7 +4,7 @@ import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart' as mobile;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
-/// Returns the database factory and the path of the database file.
+// Desktop & mobile database
 Future<(DatabaseFactory, String)> openFactory() async {
   final DatabaseFactory factory;
   if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {

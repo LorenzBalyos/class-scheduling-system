@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../db/database.dart';
 import 'motion.dart';
 
-/// Palette: charcoal, graphite, silver, blush and coral.
+// Colors
 class AppColors {
   static const charcoal = Color(0xFF2C2B30);
   static const graphite = Color(0xFF4F4F51);
@@ -11,11 +11,11 @@ class AppColors {
   static const blush = Color(0xFFF2C4CE);
   static const coral = Color(0xFFF58F7C);
 
-  /// Card surfaces, a step lighter than the background.
+  // Surfaces
   static const surface = Color(0xFF353439);
   static const surfaceHigh = Color(0xFF403F45);
 
-  // Roles used throughout the app.
+  // Roles
   static const navy = coral; // primary accent
   static const navyDark = charcoal;
   static const amber = blush; // secondary accent
@@ -34,8 +34,7 @@ class AppColors {
   );
 }
 
-/// A distinct pastel for each subject (same code → same color), tuned to
-/// read well on charcoal.
+// Subject color
 Color subjectColor(String code) {
   const palette = [
     Color(0xFFF58F7C),
@@ -58,7 +57,7 @@ Color subjectColor(String code) {
   return palette[h % palette.length];
 }
 
-/// Standard page: title, subtitle, action buttons and content.
+// Page layout
 class PageScaffold extends StatelessWidget {
   const PageScaffold({
     super.key,
@@ -122,7 +121,7 @@ class PageScaffold extends StatelessWidget {
   }
 }
 
-/// Bubbly rounded panel with a soft inner sheen.
+// Panel
 class Panel extends StatelessWidget {
   const Panel({
     super.key,
@@ -212,7 +211,7 @@ class EmptyState extends StatelessWidget {
   }
 }
 
-/// Pill-shaped search box.
+// Search box
 class SearchBox extends StatelessWidget {
   const SearchBox({
     super.key,
@@ -256,7 +255,7 @@ class SearchBox extends StatelessWidget {
   }
 }
 
-/// Coral → blush gradient pill button with a glow and a squishy press.
+// Button
 class BubbleButton extends StatelessWidget {
   const BubbleButton({
     super.key,
@@ -438,8 +437,7 @@ class _IconBubble extends StatelessWidget {
   }
 }
 
-/// Dialog with a form. Validates the fields, runs [onSave] and shows any
-/// database error (like a duplicate code) inside the dialog.
+// Form dialog
 class FormDialog extends StatefulWidget {
   const FormDialog({
     super.key,
@@ -481,7 +479,7 @@ class _FormDialogState extends State<FormDialog> {
     } on ValidationException catch (e) {
       setState(() => _error = e.message);
     } on _Cancelled {
-      // The user backed out of a confirmation; keep the dialog open.
+      // Cancelled
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -595,14 +593,14 @@ class _FormDialogState extends State<FormDialog> {
   }
 }
 
-/// Throw from a FormDialog's onSave to stay in the dialog silently.
+// Cancel signal
 class _Cancelled implements Exception {
   const _Cancelled();
 }
 
 const cancelSave = _Cancelled();
 
-/// Text field with the app's look.
+// Text field
 TextFormField textField(
   TextEditingController controller,
   String label, {
@@ -626,7 +624,7 @@ TextFormField textField(
   );
 }
 
-/// Dropdown with the app's look.
+// Dropdown
 DropdownButtonFormField<T> dropdown<T>({
   required String label,
   required T? value,
@@ -652,7 +650,7 @@ DropdownButtonFormField<T> dropdown<T>({
   );
 }
 
-/// Big rounded stat bubble with a counting number and a ring decoration.
+// Stat card
 class StatCard extends StatelessWidget {
   const StatCard({
     super.key,
@@ -681,7 +679,7 @@ class StatCard extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: Stack(
           children: [
-            // Decorative rings peeking from the corner.
+            // Decoration
             Positioned(
               right: -26,
               bottom: -26,

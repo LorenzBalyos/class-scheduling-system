@@ -22,7 +22,7 @@ class _SubjectsPageState extends State<SubjectsPage> {
   int? _units;
   int _page = 0;
 
-  /// What the details panel shows: null = new subject.
+  // Selected subject
   Subject? _editing;
   int _panelVersion = 0;
 
@@ -245,7 +245,7 @@ class _SubjectsPageState extends State<SubjectsPage> {
   }
 }
 
-/// The "Subject Details" side panel (add or edit).
+// Details panel
 class _DetailsPanel extends StatefulWidget {
   const _DetailsPanel({super.key, required this.subject, required this.onDone});
   final Subject? subject;
@@ -387,7 +387,7 @@ class _DetailsPanelState extends State<_DetailsPanel> {
   }
 }
 
-/// Same form as a dialog, for narrow screens.
+// Subject dialog
 class _SubjectDialog extends StatefulWidget {
   const _SubjectDialog(this.subject);
   final Subject? subject;

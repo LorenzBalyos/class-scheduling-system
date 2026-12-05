@@ -8,7 +8,7 @@ import 'kit.dart';
 import 'motion.dart';
 import 'timetable.dart';
 
-/// Delete with a warning about how many classes go with it.
+// Delete with warning
 Future<void> confirmAndDelete(
   BuildContext context, {
   required String what,

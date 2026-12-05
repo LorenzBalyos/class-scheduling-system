@@ -1,7 +1,7 @@
-/// Data models for the Class Scheduling System.
+// Models
 library;
 
-/// School days, in display order.
+// Days
 const List<String> kDays = [
   'Monday',
   'Tuesday',
@@ -11,11 +11,10 @@ const List<String> kDays = [
   'Saturday',
 ];
 
-/// "Monday" → "Mon".
+// Day short name
 String dayAbbr(String day) => day.substring(0, 3);
 
-/// Day choices in the schedule form: single days and common patterns.
-/// A pattern like MWF creates one class record per day.
+// Day patterns
 const Map<String, List<String>> kDayChoices = {
   'Monday': ['Monday'],
   'Tuesday': ['Tuesday'],
@@ -32,7 +31,7 @@ const Map<String, List<String>> kDayChoices = {
 const List<String> kSemesters = ['1st Semester', '2nd Semester', 'Summer'];
 const List<String> kSchoolYears = ['2025-2026', '2026-2027', '2027-2028'];
 
-/// A semester of a school year; schedules only conflict within one term.
+// Term
 class Term {
   const Term(this.semester, this.schoolYear);
   final String semester;
@@ -57,19 +56,19 @@ class Term {
   int get hashCode => Object.hash(semester, schoolYear);
 }
 
-/// Selectable class times in 30-minute steps, stored as "HH:MM" (24-hour).
+// Time slots
 final List<String> kTimeSlots = [
   for (var m = 7 * 60; m <= 21 * 60; m += 30)
     '${(m ~/ 60).toString().padLeft(2, '0')}:${(m % 60).toString().padLeft(2, '0')}',
 ];
 
-/// "13:30" → minutes since midnight (810).
+// Time to minutes
 int toMinutes(String hhmm) {
   final p = hhmm.split(':');
   return int.parse(p[0]) * 60 + int.parse(p[1]);
 }
 
-/// "13:30" → "1:30 PM".
+// Format time
 String formatTime(String hhmm) {
   final m = toMinutes(hhmm);
   final h = m ~/ 60, min = m % 60;
@@ -80,7 +79,7 @@ String formatTime(String hhmm) {
 String formatRange(String start, String end) =>
     '${formatTime(start)} – ${formatTime(end)}';
 
-/// "Prof. Maria Santos" → "MS".
+// Initials
 String initials(String name) {
   final parts = name
       .split(RegExp(r'\s+'))
@@ -156,7 +155,7 @@ class Teacher {
   final String department;
   final String email;
 
-  /// "Prof. Maria Santos"
+  // Name with title
   String get displayName => title.isEmpty ? name : '$title $name';
 
   Map<String, Object?> toRow() => {
@@ -183,8 +182,7 @@ const List<String> kRoomTypes = [
 ];
 const List<String> kBuildings = ['Building A', 'Building B', 'Covered Court'];
 
-/// Statuses a room can be set to. "In Use" is not stored: it is worked out
-/// live from the classes happening right now.
+// Room statuses
 const List<String> kRoomStatuses = ['Available', 'Maintenance'];
 
 class Room {
@@ -206,7 +204,7 @@ class Room {
   final String type;
   final String status;
 
-  /// "Building A, Floor 1" (the covered court has no floors).
+  // Location
   String get location =>
       building == 'Covered Court' ? building : '$building, Floor $floor';
 
@@ -245,7 +243,7 @@ class Section {
   final String adviser;
   final int students;
 
-  /// e.g. "Grade 11 - STEM A"
+  // Section label
   String get label => '$gradeLevel - $name';
 
   Map<String, Object?> toRow() => {
@@ -264,7 +262,7 @@ class Section {
   );
 }
 
-/// A schedule as stored in the `schedules` table (foreign keys only).
+// Schedule
 class Schedule {
   const Schedule({
     this.id,
@@ -318,8 +316,7 @@ class Schedule {
   };
 }
 
-/// A schedule joined with the names of its subject, teacher, room and
-/// section — everything a schedule record must show.
+// Schedule with names
 class ScheduleView {
   const ScheduleView({
     required this.id,
@@ -393,7 +390,7 @@ class ScheduleView {
     schoolYear: r['school_year'] as String,
   );
 
-  /// Text used by the search box.
+  // Search text
   String get searchText =>
       '$subjectCode $subjectName $teacherName $roomNumber $sectionLabel $day'
           .toLowerCase();
@@ -415,8 +412,7 @@ enum ConflictType {
   final String explanation;
 }
 
-/// Two schedules that overlap on the same day and share a teacher, room or
-/// section.
+// Conflict
 class Conflict {
   const Conflict(this.type, this.a, this.b);
 
@@ -424,21 +420,21 @@ class Conflict {
   final ScheduleView a;
   final ScheduleView b;
 
-  /// What the two classes share, e.g. the teacher's name.
+  // Shared resource
   String get sharedWith => switch (type) {
     ConflictType.teacher => a.teacherName,
     ConflictType.room => 'Room ${a.roomNumber}',
     ConflictType.section => a.sectionLabel,
   };
 
-  /// The overlapping time window.
+  // Overlap time
   String get overlap {
     final s = toMinutes(a.start) > toMinutes(b.start) ? a.start : b.start;
     final e = toMinutes(a.end) < toMinutes(b.end) ? a.end : b.end;
     return formatRange(s, e);
   }
 
-  /// One-line summary, e.g. "Prof. Maria Santos double-booked · Thu 9:30 AM".
+  // Summary
   String get summary {
     final what = switch (type) {
       ConflictType.teacher => '${a.teacherName} double-booked',

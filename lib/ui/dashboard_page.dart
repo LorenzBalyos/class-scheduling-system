@@ -17,7 +17,7 @@ class DashboardPage extends StatelessWidget {
     return ListenableBuilder(
       listenable: app,
       builder: (context, _) {
-        final weekday = DateTime.now().weekday; // 1 = Monday … 7 = Sunday
+        final weekday = DateTime.now().weekday; // 1 = Mon
         final today = weekday <= 6 ? kDays[weekday - 1] : null;
         final todays = today == null
             ? <ScheduleView>[]
@@ -173,7 +173,7 @@ class DashboardPage extends StatelessWidget {
   }
 }
 
-/// "Welcome, Admin" with the term picker and the admin avatar.
+// Header
 class _Header extends StatelessWidget {
   const _Header();
 
@@ -287,7 +287,7 @@ class _Header extends StatelessWidget {
   }
 }
 
-/// Large stat bubble: icon, counting number, label and a small note.
+// Stat card
 class _BigStat extends StatelessWidget {
   const _BigStat({
     required this.label,
@@ -379,7 +379,7 @@ class _BigStat extends StatelessWidget {
   }
 }
 
-/// A dashed ring that slowly turns behind each stat.
+// Spinning ring
 class _SpinningRing extends StatefulWidget {
   const _SpinningRing({required this.color});
   final Color color;
@@ -793,7 +793,7 @@ class _TodayRow extends StatelessWidget {
   }
 }
 
-/// Bar chart of classes per day; bars grow in when shown.
+// Classes per day chart
 class _PerDayPanel extends StatelessWidget {
   const _PerDayPanel();
 

@@ -5,11 +5,10 @@ import 'package:flutter/material.dart';
 import '../models.dart';
 import 'common.dart';
 
-/// What to show under the subject on each block (the "other" details,
-/// depending on whose report it is).
+// Block details
 typedef BlockDetails = List<String> Function(ScheduleView s);
 
-/// Places overlapping classes side by side: returns (lane, laneCount).
+// Overlap lanes
 Map<int, (int, int)> layoutLanes(List<ScheduleView> dayClasses) {
   final sorted = [...dayClasses]..sort((a, b) => a.start.compareTo(b.start));
   final result = <int, (int, int)>{};
@@ -42,7 +41,7 @@ Map<int, (int, int)> layoutLanes(List<ScheduleView> dayClasses) {
   return result;
 }
 
-/// First and last hour to draw, covering every class (at least 7 AM–5 PM).
+// Hour range
 (int, int) hourRange(List<ScheduleView> classes) {
   var first = 7, last = 17;
   for (final s in classes) {
@@ -84,7 +83,7 @@ class Timetable extends StatelessWidget {
             height: height,
             child: Stack(
               children: [
-                // Grid lines.
+                // Grid lines
                 for (var h = 0; h <= hours; h++)
                   Positioned(
                     left: _timeColumn,
@@ -99,7 +98,7 @@ class Timetable extends StatelessWidget {
                     left: _timeColumn + d * dayWidth,
                     child: Container(width: 1, color: AppColors.line),
                   ),
-                // Hour labels.
+                // Hour labels
                 for (var h = 0; h < hours; h++)
                   Positioned(
                     left: 0,
@@ -116,7 +115,7 @@ class Timetable extends StatelessWidget {
                       ),
                     ),
                   ),
-                // Day headers.
+                // Day headers
                 for (final (i, day) in kDays.indexed)
                   Positioned(
                     left: _timeColumn + i * dayWidth,
@@ -133,7 +132,7 @@ class Timetable extends StatelessWidget {
                       ),
                     ),
                   ),
-                // Class blocks.
+                // Class blocks
                 for (final (i, day) in kDays.indexed)
                   ...() {
                     final dayClasses = classes

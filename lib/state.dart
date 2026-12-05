@@ -4,14 +4,13 @@ import 'db/database.dart';
 import 'models.dart';
 import 'nav.dart';
 
-/// Holds everything loaded from the database and reloads it after changes,
-/// so every screen stays in sync.
+// App state
 class AppState extends ChangeNotifier {
   AppState(this.db);
 
   final AppDatabase db;
 
-  /// The semester / school year being viewed and scheduled.
+  // Active term
   Term term = Term.current;
 
   List<Subject> subjects = const [];
@@ -19,20 +18,20 @@ class AppState extends ChangeNotifier {
   List<Room> rooms = const [];
   List<Section> sections = const [];
 
-  /// Schedules of the active term.
+  // Schedules
   List<ScheduleView> schedules = const [];
   List<Conflict> conflicts = const [];
 
-  /// Ids of schedules involved in at least one conflict.
+  // Conflicted ids
   Set<int> conflictedIds = const {};
 
-  /// Asks the shell to switch page (e.g. a dashboard quick action).
+  // Page switch
   final pageRequest = ValueNotifier<AppPage?>(null);
 
-  /// A schedule to pre-fill the schedule form with (e.g. "Assign" a teacher).
+  // Form prefill
   Schedule? draft;
 
-  /// Something another page asked to open on arrival (e.g. "add room").
+  // Pending action
   String? pendingAction;
 
   Future<void> reload() async {
@@ -53,7 +52,7 @@ class AppState extends ChangeNotifier {
     await reload();
   }
 
-  /// Runs a database change, then refreshes every screen.
+  // Save and reload
   Future<void> run(Future<void> Function(AppDatabase db) change) async {
     await change(db);
     await reload();
@@ -66,18 +65,18 @@ class AppState extends ChangeNotifier {
     pageRequest.value = page;
   }
 
-  /// Conflict types that involve a given schedule.
+  // Conflicts of a class
   List<ConflictType> conflictsOf(int scheduleId) => [
     for (final c in conflicts)
       if (c.a.id == scheduleId || c.b.id == scheduleId) c.type,
   ];
 
-  // ───────────── Derived figures used by pages and reports ─────────────
+  // Computed values
 
   List<ScheduleView> classesOfTeacher(int id) =>
       schedules.where((s) => s.teacherId == id).toList();
 
-  /// Teaching load in units: each subject counts once per section taught.
+  // Teaching units
   int unitsOf(int teacherId) {
     final seen = <(int, int)>{};
     var units = 0;
@@ -90,7 +89,7 @@ class AppState extends ChangeNotifier {
   double hoursOfTeacher(int id) =>
       classesOfTeacher(id).fold(0, (s, c) => s + c.minutes) / 60;
 
-  /// e.g. ("Mon, Wed, Fri", "7:30 AM – 12:00 PM"), or null if no classes.
+  // Days and time range
   (String, String)? scheduleSummary(Iterable<ScheduleView> classes) {
     if (classes.isEmpty) return null;
     final days = [
@@ -106,18 +105,17 @@ class AppState extends ChangeNotifier {
     return (days.join(', '), formatRange(start, end));
   }
 
-  /// Weekly hours a room is booked.
+  // Room hours
   double roomHours(int roomId) =>
       schedules
           .where((s) => s.roomId == roomId)
           .fold(0, (s, c) => s + c.minutes) /
       60;
 
-  /// Hours a room could be used per week (Mon–Sat, 7 AM–7 PM).
+  // Weekly room capacity
   static const double weeklyCapacityHours = 6 * 12;
 
-  /// Live status: Maintenance (set by hand), In Use (a class is happening
-  /// right now) or Available.
+  // Room status
   String roomStatus(Room r, [DateTime? now]) {
     if (r.status == 'Maintenance') return 'Maintenance';
     final t = now ?? DateTime.now();
@@ -134,7 +132,7 @@ class AppState extends ChangeNotifier {
     return busy ? 'In Use' : 'Available';
   }
 
-  /// Booked hours across all usable rooms ÷ their weekly capacity.
+  // Room utilization
   double get roomUtilization {
     final usable = rooms.where((r) => r.status != 'Maintenance').toList();
     if (usable.isEmpty) return 0;
@@ -142,7 +140,7 @@ class AppState extends ChangeNotifier {
     return (booked / (usable.length * weeklyCapacityHours)).clamp(0, 1);
   }
 
-  /// The hour of the week when the most rooms are busy, e.g. "Mon 9:00 AM".
+  // Peak usage
   String get peakUsage {
     var best = 0;
     String? label;
@@ -168,5 +166,5 @@ class AppState extends ChangeNotifier {
   }
 }
 
-/// The single app-wide state, created in main().
+// Global state
 late final AppState app;

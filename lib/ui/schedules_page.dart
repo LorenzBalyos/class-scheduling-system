@@ -17,7 +17,7 @@ class SchedulesPage extends StatefulWidget {
 }
 
 class _SchedulesPageState extends State<SchedulesPage> {
-  // ── Form ──
+  // Form
   final _form = GlobalKey<FormState>();
   int _formVersion = 0;
   int? _editingId;
@@ -34,7 +34,7 @@ class _SchedulesPageState extends State<SchedulesPage> {
   bool _saving = false;
   String? _savedMessage;
 
-  // ── Table ──
+  // Table
   static const _perPage = 8;
   String _query = '';
   int? _fTeacher, _fRoom, _fSubject, _fSection;
@@ -61,7 +61,7 @@ class _SchedulesPageState extends State<SchedulesPage> {
     });
   }
 
-  /// Loads a class that another page asked to edit / pre-fill.
+  // Load draft
   void _takeDraft() {
     final d = app.draft;
     if (d == null) return;
@@ -98,7 +98,7 @@ class _SchedulesPageState extends State<SchedulesPage> {
     _formVersion++;
   });
 
-  /// One candidate class per selected day.
+  // Classes to save
   List<Schedule> get _candidates {
     if (_subject == null ||
         _teacher == null ||
@@ -123,7 +123,7 @@ class _SchedulesPageState extends State<SchedulesPage> {
     ];
   }
 
-  /// Asks the database whether the current choices clash with anything.
+  // Check conflicts
   Future<void> _recheck() async {
     final ticket = ++_check;
     final found = <Conflict>[];
@@ -234,13 +234,13 @@ class _SchedulesPageState extends State<SchedulesPage> {
     );
   }
 
-  // ───────────────────────── Form panel ─────────────────────────
+  // Form panel
 
   Widget _formPanel() {
     final endSlots = kTimeSlots
         .where((t) => toMinutes(t) > toMinutes(_start))
         .toList();
-    // Editing changes one saved class, so only single days are offered.
+    // Day options
     final dayItems = _editingId == null ? kDayChoices.keys.toList() : kDays;
     final fields = <Widget>[
       const SizedBox(height: 14),
@@ -421,7 +421,7 @@ class _SchedulesPageState extends State<SchedulesPage> {
     );
   }
 
-  // ───────────────────────── Validation banner ─────────────────────────
+  // Validation banner
 
   Widget _banner() {
     final candidates = _candidates;
@@ -554,7 +554,7 @@ class _SchedulesPageState extends State<SchedulesPage> {
     );
   }
 
-  // ───────────────────────── Existing schedules ─────────────────────────
+  // Existing schedules
 
   Widget _tablePanel() {
     final q = _query.toLowerCase();

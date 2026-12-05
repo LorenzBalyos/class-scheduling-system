@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// The app's pages, in sidebar order. Pages from [rooms] on are grouped
-/// under "Manage".
+// Pages
 enum AppPage {
   dashboard('Dashboard', Icons.space_dashboard_rounded),
   schedules('Schedules', Icons.event_note_rounded),

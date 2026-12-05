@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'common.dart';
 import 'motion.dart';
 
-/// Small rounded label.
+// Tag
 class Tag extends StatelessWidget {
   const Tag(this.text, {super.key, this.color = AppColors.coral});
   final String text;
@@ -33,7 +33,7 @@ class Tag extends StatelessWidget {
   }
 }
 
-/// Status pill with a dot, e.g. ● Available.
+// Status chip
 class StatusChip extends StatelessWidget {
   const StatusChip(this.status, {super.key});
   final String status;
@@ -80,7 +80,7 @@ class StatusChip extends StatelessWidget {
   }
 }
 
-/// Initials in a gradient bubble.
+// Avatar
 class Avatar extends StatelessWidget {
   const Avatar(this.text, {super.key, this.size = 36});
   final String text;
@@ -108,7 +108,7 @@ class Avatar extends StatelessWidget {
   }
 }
 
-/// Tinted square icon button (view / edit / assign / delete).
+// Icon button
 class SquareIconButton extends StatefulWidget {
   const SquareIconButton({
     super.key,
@@ -161,14 +161,14 @@ class _SquareIconButtonState extends State<SquareIconButton> {
   }
 }
 
-/// A table column: label and how much width it gets.
+// Table column
 class Col {
   const Col(this.label, {this.flex = 2});
   final String label;
   final int flex;
 }
 
-/// A table row: its cells and an optional tint (e.g. conflicts).
+// Table row
 class Row2 {
   const Row2(this.cells, {this.tint, this.key});
   final List<Widget> cells;
@@ -176,8 +176,7 @@ class Row2 {
   final Key? key;
 }
 
-/// Rounded table whose rows cascade in. [pageKey] changes when the page or
-/// filter changes, so the rows animate again.
+// Table
 class BubbleTable extends StatelessWidget {
   const BubbleTable({
     super.key,
@@ -332,7 +331,7 @@ class _HoverRowState extends State<_HoverRow> {
   }
 }
 
-/// "Showing 1 to 5 of 12 teachers"  ‹ 1 2 3 ›
+// Pagination
 class Pager extends StatelessWidget {
   const Pager({
     super.key,
@@ -426,7 +425,7 @@ class Pager extends StatelessWidget {
   }
 }
 
-/// A donut chart whose segments sweep in.
+// Donut chart
 class DonutChart extends StatelessWidget {
   const DonutChart({
     super.key,
@@ -504,7 +503,7 @@ class _DonutPainter extends CustomPainter {
       old.t != t || old.segments != segments;
 }
 
-/// Shakes its child sideways whenever [trigger] changes.
+// Shake animation
 class Shake extends StatefulWidget {
   const Shake({super.key, required this.trigger, required this.child});
   final int trigger;
@@ -545,7 +544,7 @@ class _ShakeState extends State<Shake> with SingleTickerProviderStateMixin {
   }
 }
 
-/// A check mark that draws itself inside a circle.
+// Check animation
 class DrawnCheck extends StatelessWidget {
   const DrawnCheck({super.key, this.size = 44, this.color = AppColors.success});
   final double size;
@@ -599,7 +598,7 @@ class _CheckPainter extends CustomPainter {
   bool shouldRepaint(_CheckPainter old) => old.t != t;
 }
 
-/// Dropdown used in toolbars and filter bars (compact, with "All …").
+// Filter dropdown
 class FilterBox<T> extends StatelessWidget {
   const FilterBox({
     super.key,

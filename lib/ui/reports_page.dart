@@ -44,7 +44,7 @@ enum ReportKind {
   final Color color;
 }
 
-/// Prints every class of the active term (the master schedule).
+// Print all
 Future<void> printMasterSchedule() => Printing.layoutPdf(
   name: 'Master Class Schedule',
   onLayout: (_) => buildReportPdf(
@@ -55,7 +55,7 @@ Future<void> printMasterSchedule() => Printing.layoutPdf(
   ),
 );
 
-/// Report figures and tables for the current filters.
+// Report data
 class ReportData {
   ReportData(this.teacherId, this.roomId, this.sectionId);
   final int? teacherId, roomId, sectionId;
@@ -85,8 +85,7 @@ class ReportData {
         : parts.join(' · ');
   }
 
-  /// Teachers / rooms / sections the report covers: the one picked, or
-  /// those that appear in the filtered classes.
+  // Covered records
   List<Teacher> get teachers => [
     for (final t in app.teachers)
       if (teacherId != null
@@ -114,8 +113,7 @@ class ReportData {
   static String hrs(double h) =>
       h == h.roundToDouble() ? h.toStringAsFixed(0) : h.toStringAsFixed(1);
 
-  /// Whether the report is about one teacher / room / section, so it also
-  /// gets a weekly timetable.
+  // Single record report
   bool single(ReportKind k) => switch (k) {
     ReportKind.classSchedule => filtered,
     ReportKind.instructorLoad => teacherId != null,
@@ -123,7 +121,7 @@ class ReportData {
     ReportKind.sectionSchedule => sectionId != null,
   };
 
-  /// The three headline figures shown on each card.
+  // Card figures
   List<(String, String)> metrics(ReportKind k) {
     switch (k) {
       case ReportKind.classSchedule:
@@ -165,7 +163,7 @@ class ReportData {
     }
   }
 
-  /// Summary table (headers, rows) for the preview and the PDF.
+  // Summary table
   (List<String>, List<List<String>>) summary(ReportKind k) {
     switch (k) {
       case ReportKind.classSchedule:

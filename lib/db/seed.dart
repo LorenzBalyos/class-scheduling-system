@@ -1,13 +1,6 @@
 import 'package:sqflite_common/sqlite_api.dart';
 
-/// Sample Senior High School data (1st Semester, SY 2026-2027).
-/// All names are fictional.
-///
-/// It contains exactly three deliberate conflicts so the detection module
-/// can be demonstrated:
-///  * Teacher: Prof. Maria Santos, Thursday 9:30–10:30 AM (two sections)
-///  * Room:    Room A101, Tuesday 10:00–10:30 AM (two sections)
-///  * Section: Grade 11 - STEM A, Wednesday 8:00–9:00 AM (two subjects)
+// Sample data
 Future<void> seedSampleData(DatabaseExecutor db) async {
   // Subjects
   final s = <String, int>{};
@@ -41,7 +34,7 @@ Future<void> seedSampleData(DatabaseExecutor db) async {
     });
   }
 
-  // Teachers (all "Prof.")
+  // Teachers
   final t = <String, int>{};
   for (final (name, dept) in const [
     ('Maria Santos', 'Mathematics'),
@@ -67,7 +60,7 @@ Future<void> seedSampleData(DatabaseExecutor db) async {
     });
   }
 
-  // Rooms: Building A (lecture rooms), Building B (labs) and the Covered Court
+  // Rooms
   final r = <String, int>{};
   for (final (number, building, floor, capacity, type, status) in const [
     ('A101', 'Building A', 1, 45, 'Lecture', 'Available'),
@@ -108,9 +101,9 @@ Future<void> seedSampleData(DatabaseExecutor db) async {
     });
   }
 
-  // Schedules: (subject, teacher, room, section, day, start, end)
+  // Schedules
   for (final (subj, teacher, room, section, day, start, end) in const [
-    // ── Monday
+    // Monday
     ('GENMATH', 'Maria', 'A101', 'STEM-A', 'Monday', '07:30', '09:00'),
     ('ORALCOM', 'Ana', 'A102', 'ABM-A', 'Monday', '07:30', '09:00'),
     ('KOMPAN', 'Carlo', 'A201', 'HUMSS-A', 'Monday', '07:30', '09:00'),
@@ -128,7 +121,7 @@ Future<void> seedSampleData(DatabaseExecutor db) async {
     ('PROG', 'Andrea', 'B301', 'ICT-A', 'Monday', '13:00', '15:00'),
     ('UCSP', 'Miguel', 'A101', 'STEM-A', 'Monday', '13:00', '14:30'),
     ('KOMPAN', 'Carlo', 'A102', 'ABM-A', 'Monday', '13:00', '14:30'),
-    // ── Tuesday
+    // Tuesday
     ('PHYSCI', 'Kristine', 'B305', 'HUMSS-A', 'Tuesday', '07:30', '09:00'),
     ('EAPP', 'Jerome', 'A105', 'STEM-B', 'Tuesday', '07:30', '09:00'),
     ('KOMPAN', 'Carlo', 'A101', 'STEM-A', 'Tuesday', '09:00', '10:30'),
@@ -136,9 +129,9 @@ Future<void> seedSampleData(DatabaseExecutor db) async {
     ('STATPROB', 'Maria', 'B302', 'ICT-A', 'Tuesday', '10:30', '12:00'),
     ('ELS', 'Jose', 'B305', 'ABM-A', 'Tuesday', '10:30', '12:00'),
     ('UCSP', 'Miguel', 'A201', 'HUMSS-A', 'Tuesday', '13:00', '14:30'),
-    // ⚠ Room conflict: A101 is used by STEM A until 10:30.
+    // Room conflict
     ('ORALCOM', 'Ana', 'A101', 'HUMSS-A', 'Tuesday', '10:00', '11:30'),
-    // ── Wednesday
+    // Wednesday
     ('GENMATH', 'Maria', 'A101', 'STEM-A', 'Wednesday', '07:30', '09:00'),
     ('CSS', 'Liza', 'B301', 'ICT-A', 'Wednesday', '07:30', '10:30'),
     ('GENMATH', 'Maria', 'A102', 'ABM-A', 'Wednesday', '09:00', '10:30'),
@@ -147,24 +140,24 @@ Future<void> seedSampleData(DatabaseExecutor db) async {
     ('KOMPAN', 'Carlo', 'A102', 'ABM-A', 'Wednesday', '10:30', '12:00'),
     ('GENCHEM', 'Kristine', 'B305', 'STEM-B', 'Wednesday', '10:30', '12:00'),
     ('P.E', 'Grace', 'Covered Court', 'STEM-B', 'Wednesday', '13:00', '15:00'),
-    // ⚠ Section conflict: STEM A already has General Mathematics until 9:00.
+    // Section conflict
     ('ORALCOM', 'Ana', 'A204', 'STEM-A', 'Wednesday', '08:00', '09:00'),
-    // ── Thursday
+    // Thursday
     ('UCSP', 'Miguel', 'A105', 'STEM-B', 'Thursday', '07:30', '09:00'),
     ('CSS', 'Liza', 'B301', 'ICT-A', 'Thursday', '08:00', '11:00'),
     ('ELS', 'Jose', 'B305', 'STEM-A', 'Thursday', '08:00', '09:30'),
     ('STATPROB', 'Maria', 'A102', 'ABM-A', 'Thursday', '09:00', '10:30'),
     ('EAPP', 'Jerome', 'A105', 'STEM-B', 'Thursday', '09:00', '10:30'),
     ('FABM', 'Ramon', 'A102', 'ABM-A', 'Thursday', '13:00', '14:30'),
-    // ⚠ Teacher conflict: Prof. Maria Santos is teaching ABM A until 10:30.
+    // Teacher conflict
     ('STATPROB', 'Maria', 'A201', 'HUMSS-A', 'Thursday', '09:30', '11:00'),
-    // ── Friday
+    // Friday
     ('KOMPAN', 'Carlo', 'A201', 'HUMSS-A', 'Friday', '07:30', '09:00'),
     ('PHYSCI', 'Kristine', 'B305', 'STEM-B', 'Friday', '07:30', '09:00'),
     ('PROG', 'Andrea', 'B301', 'ICT-A', 'Friday', '09:00', '11:00'),
     ('ENTREP', 'Ramon', 'A102', 'ABM-A', 'Friday', '09:00', '10:30'),
     ('UCSP', 'Miguel', 'A101', 'STEM-A', 'Friday', '10:30', '12:00'),
-    // ── Saturday
+    // Saturday
     ('P.E', 'Grace', 'Covered Court', 'STEM-A', 'Saturday', '08:00', '10:00'),
     ('PROG', 'Andrea', 'B301', 'ICT-A', 'Saturday', '08:00', '11:00'),
     ('GENCHEM', 'Kristine', 'B305', 'STEM-B', 'Saturday', '08:00', '10:00'),

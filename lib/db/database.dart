@@ -3,7 +3,7 @@ import 'package:sqflite_common/sqlite_api.dart';
 import '../models.dart';
 import 'seed.dart';
 
-/// Thrown when a save would break a rule (duplicate code, bad times…).
+// Validation error
 class ValidationException implements Exception {
   const ValidationException(this.message);
   final String message;
@@ -11,10 +11,7 @@ class ValidationException implements Exception {
   String toString() => message;
 }
 
-/// All database access for the app: schema, CRUD and conflict detection.
-///
-/// Times are stored as zero-padded "HH:MM" text, so SQL can compare them
-/// directly ("08:00" < "09:30").
+// Database
 class AppDatabase {
   AppDatabase._(this.db);
 
@@ -45,7 +42,7 @@ class AppDatabase {
         version: _version,
         onConfigure: (db) => db.execute('PRAGMA foreign_keys = ON'),
         onCreate: (db, _) => _createSchema(db),
-        // Older versions had fewer columns: rebuild with the new layout.
+        // Rebuild tables on upgrade
         onUpgrade: (db, _, _) async {
           for (final t in _tables) {
             await db.execute('DROP TABLE IF EXISTS $t');
@@ -123,7 +120,7 @@ class AppDatabase {
 
   Future<void> close() => db.close();
 
-  // ───────────────────────── Generic helpers ─────────────────────────
+  // Helpers
 
   Future<int> _save(String table, int? id, Map<String, Object?> row) async {
     try {
@@ -141,7 +138,7 @@ class AppDatabase {
   Future<void> _delete(String table, int id) =>
       db.delete(table, where: 'id = ?', whereArgs: [id]);
 
-  /// How many schedules (in any term) use a subject / teacher / room / section.
+  // Count classes using a record
   Future<int> scheduleCount(String column, int id) async {
     final r = await db.rawQuery(
       'SELECT COUNT(*) AS n FROM schedules WHERE $column = ?',
@@ -150,7 +147,7 @@ class AppDatabase {
     return r.first['n'] as int;
   }
 
-  // ───────────────────────── Subjects ─────────────────────────
+  // Subjects
 
   Future<List<Subject>> subjects() async => (await db.query(
     'subjects',
@@ -172,7 +169,7 @@ class AppDatabase {
 
   Future<void> deleteSubject(int id) => _delete('subjects', id);
 
-  // ───────────────────────── Teachers ─────────────────────────
+  // Teachers
 
   Future<List<Teacher>> teachers() async => (await db.query(
     'teachers',
@@ -188,7 +185,7 @@ class AppDatabase {
 
   Future<void> deleteTeacher(int id) => _delete('teachers', id);
 
-  // ───────────────────────── Rooms ─────────────────────────
+  // Rooms
 
   Future<List<Room>> rooms() async => (await db.query(
     'rooms',
@@ -208,7 +205,7 @@ class AppDatabase {
 
   Future<void> deleteRoom(int id) => _delete('rooms', id);
 
-  // ───────────────────────── Sections ─────────────────────────
+  // Sections
 
   Future<List<Section>> sections() async => (await db.query(
     'sections',
@@ -230,7 +227,7 @@ class AppDatabase {
 
   Future<void> deleteSection(int id) => _delete('sections', id);
 
-  // ───────────────────────── Schedules ─────────────────────────
+  // Schedules
 
   static const _viewSql = '''
     SELECT s.id, s.subject_id, s.teacher_id, s.room_id, s.section_id,
@@ -245,8 +242,7 @@ class AppDatabase {
     JOIN rooms r      ON r.id   = s.room_id
     JOIN sections sec ON sec.id = s.section_id''';
 
-  /// Schedules of one term (or every term), with all names joined in,
-  /// ordered by day then start time.
+  // Load schedules
   Future<List<ScheduleView>> schedules({Term? term}) async {
     final rows = term == null
         ? await db.rawQuery('$_viewSql ORDER BY $_dayOrder, s.start_time')
@@ -258,7 +254,7 @@ class AppDatabase {
     return rows.map(ScheduleView.fromRow).toList();
   }
 
-  /// Terms that have at least one schedule.
+  // Terms in use
   Future<List<Term>> usedTerms() async {
     final rows = await db.rawQuery(
       'SELECT DISTINCT semester, school_year FROM schedules ORDER BY school_year, semester',
@@ -283,7 +279,7 @@ class AppDatabase {
     return _save('schedules', s.id, s.toRow());
   }
 
-  /// Saves several classes at once (e.g. a MWF pattern) in one transaction.
+  // Apply schedule (multiple days)
   Future<void> saveSchedules(List<Schedule> list) async {
     list.forEach(_check);
     await db.transaction((txn) async {
@@ -304,17 +300,13 @@ class AppDatabase {
 
   Future<void> deleteSchedule(int id) => _delete('schedules', id);
 
-  // ───────────────────────── Conflict detection ─────────────────────────
-  //
-  // Two classes conflict when they are in the same term, on the same day,
-  // their times overlap (a.start < b.end AND b.start < a.end) and they share
-  // a teacher, a room or a section.
+  // Conflict detection
 
   static const _overlap =
       'a.semester = b.semester AND a.school_year = b.school_year '
       'AND a.day = b.day AND a.start_time < b.end_time AND b.start_time < a.end_time';
 
-  /// All conflicts in one term.
+  // All conflicts
   Future<List<Conflict>> conflicts({Term term = Term.current}) async {
     const termFilter = 'a.semester = ? AND a.school_year = ?';
     final args = [term.semester, term.schoolYear];
@@ -345,9 +337,7 @@ class AppDatabase {
     ];
   }
 
-  /// Conflicts that [candidate] would cause with existing schedules of the
-  /// same term, ignoring the schedule being edited (its own id). Used to
-  /// validate the schedule form before saving.
+  // Check a new schedule
   Future<List<Conflict>> conflictsFor(Schedule candidate) async {
     if (toMinutes(candidate.end) <= toMinutes(candidate.start)) return const [];
     final rows = await db.rawQuery(
@@ -384,7 +374,7 @@ class AppDatabase {
     ];
   }
 
-  /// Builds a ScheduleView for a schedule that may not be saved yet.
+  // Preview unsaved schedule
   Future<ScheduleView> _previewOf(Schedule s) async {
     Future<Map<String, Object?>> one(String sql, int id) async =>
         (await db.rawQuery(sql, [id])).first;
@@ -421,10 +411,9 @@ class AppDatabase {
     );
   }
 
-  // ───────────────────────── Sample data ─────────────────────────
+  // Sample data
 
-  /// Deletes everything and loads the sample school (with a few deliberate
-  /// conflicts so the detection can be demonstrated).
+  // Load sample data
   Future<void> loadSampleData() async {
     await db.transaction((txn) async {
       for (final t in _tables) {
@@ -435,7 +424,7 @@ class AppDatabase {
     });
   }
 
-  /// Deletes every record (start from a blank school).
+  // Clear data
   Future<void> clearAll() async {
     await db.transaction((txn) async {
       for (final t in _tables) {

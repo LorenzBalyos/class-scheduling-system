@@ -13,7 +13,7 @@ import 'sections_page.dart';
 import 'subjects_page.dart';
 import 'teachers_page.dart';
 
-/// Floating sidebar on wide screens, drawer on narrow ones.
+// Layout
 class Shell extends StatefulWidget {
   const Shell({super.key});
 
@@ -36,7 +36,7 @@ class _ShellState extends State<Shell> {
     super.dispose();
   }
 
-  /// Another page (e.g. a dashboard quick action) asked to switch page.
+  // Page request
   void _onRequest() {
     final p = app.pageRequest.value;
     if (p != null) _go(p);
@@ -77,7 +77,7 @@ class _ShellState extends State<Shell> {
   @override
   Widget build(BuildContext context) {
     final wide = MediaQuery.sizeOf(context).width >= 1000;
-    // New pages grow out of a circle in the top-left corner.
+    // Page transition
     final content = AnimatedSwitcher(
       duration: const Duration(milliseconds: 650),
       transitionBuilder: circleRevealTransition,
@@ -154,7 +154,7 @@ class _Sidebar extends StatelessWidget {
   static const _gap = 6.0;
   static const _groupGap = 40.0;
 
-  /// Vertical position of a nav item (the "Manage" group has a heading).
+  // Nav position
   static double _top(AppPage p) =>
       p.index * (_itemH + _gap) +
       (p.index >= AppPage.rooms.index ? _groupGap : 0);
@@ -216,7 +216,7 @@ class _Sidebar extends StatelessWidget {
                     height: _top(AppPage.values.last) + _itemH,
                     child: Stack(
                       children: [
-                        // The gradient pill glides to the selected item.
+                        // Selected highlight
                         AnimatedPositioned(
                           duration: const Duration(milliseconds: 480),
                           curve: Curves.easeOutBack,
@@ -366,7 +366,7 @@ class _NavItemState extends State<_NavItem> {
           ),
           child: Row(
             children: [
-              // The icon does a little hop when selected.
+              // Icon hop
               AnimatedSlide(
                 offset: sel ? const Offset(0, -0.08) : Offset.zero,
                 duration: const Duration(milliseconds: 300),

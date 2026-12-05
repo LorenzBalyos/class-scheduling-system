@@ -12,7 +12,7 @@ const _coral = PdfColor.fromInt(0xFFF58F7C);
 const _grey = PdfColor.fromInt(0xFF6B7280);
 const _line = PdfColor.fromInt(0xFFD1D5DB);
 
-/// Soft block colors for the printed timetable (same idea as the app).
+// PDF colors
 const _palette = [
   PdfColor.fromInt(0xFFDBEAFE),
   PdfColor.fromInt(0xFFD1FAE5),
@@ -57,8 +57,7 @@ String _stamp(DateTime t) {
   return '${months[t.month - 1]} ${t.day}, ${t.year} ${_two(h)}:${_two(t.minute)} ${t.hour < 12 ? 'AM' : 'PM'}';
 }
 
-/// One report inside a PDF: a heading, a row of key figures, an optional
-/// summary table, and the classes it covers (as a weekly grid and a list).
+// Report section
 class PdfSection {
   const PdfSection({
     required this.title,
@@ -81,7 +80,7 @@ class PdfSection {
   final bool withClassList;
 }
 
-/// Builds a printable schedule report (A4 landscape) with a single section.
+// Single report PDF
 Future<Uint8List> buildScheduleReport({
   required String title,
   required String subtitle,
@@ -110,7 +109,7 @@ Future<Uint8List> buildScheduleReport({
   );
 }
 
-/// Builds a PDF with one or more report sections, each starting a new page.
+// Build PDF
 Future<Uint8List> buildReportPdf(
   String docTitle,
   List<PdfSection> sections, {
@@ -118,7 +117,7 @@ Future<Uint8List> buildReportPdf(
   String term = '',
   DateTime? now,
 }) async {
-  // Roboto prints every character (ñ, –, ·…), unlike the built-in fonts.
+  // Fonts
   final regular = pw.Font.ttf(
     await rootBundle.load('assets/fonts/Roboto-Regular.ttf'),
   );
@@ -315,7 +314,7 @@ pw.Widget _signature(String label) => pw.Column(
   ],
 );
 
-/// Weekly timetable drawn with positioned boxes.
+// Timetable grid
 pw.Widget _grid(List<ScheduleView> classes, Set<int> conflicted) {
   const width = 785.0, timeCol = 46.0, head = 18.0, hourH = 26.0;
   final (first, last) = hourRange(classes);
@@ -429,7 +428,7 @@ pw.Widget _grid(List<ScheduleView> classes, Set<int> conflicted) {
   );
 }
 
-/// Detailed list with every required schedule field.
+// Schedule table
 pw.Widget _table(List<ScheduleView> classes, Set<int> conflicted) {
   return pw.TableHelper.fromTextArray(
     headers: const [

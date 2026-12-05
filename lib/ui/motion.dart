@@ -6,11 +6,9 @@ import 'package:flutter/material.dart';
 
 import 'common.dart';
 
-// ─────────────────────────────────────────────────────────────────────────
-// Motion toolkit: the animations that give the app its own personality.
-// ─────────────────────────────────────────────────────────────────────────
+// Animations
 
-/// Soft coral and blush bubbles drifting slowly behind everything.
+// Bubble background
 class BubbleBackground extends StatefulWidget {
   const BubbleBackground({super.key, required this.child});
   final Widget child;
@@ -54,7 +52,7 @@ class _BubblePainter extends CustomPainter {
   _BubblePainter(this.t);
   final double t;
 
-  // (x, y, radius, speed, phase, color) as fractions of the screen.
+  // Bubbles
   static const _bubbles = [
     (0.12, 0.18, 0.22, 1.0, 0.0, AppColors.coral),
     (0.82, 0.12, 0.16, 1.3, 1.7, AppColors.blush),
@@ -84,7 +82,7 @@ class _BubblePainter extends CustomPainter {
           ]),
       );
     }
-    // Faint dot grid, like graph paper.
+    // Dot grid
     final dot = Paint()..color = Colors.white.withValues(alpha: 0.035);
     for (var x = 18.0; x < size.width; x += 28) {
       for (var y = 18.0; y < size.height; y += 28) {
@@ -97,8 +95,7 @@ class _BubblePainter extends CustomPainter {
   bool shouldRepaint(_BubblePainter old) => old.t != t;
 }
 
-/// Pops a widget in (fade + rise + gentle overshoot), after [delay].
-/// Give siblings increasing delays for a staggered cascade.
+// Pop-in animation
 class PopIn extends StatefulWidget {
   const PopIn({
     super.key,
@@ -111,7 +108,7 @@ class PopIn extends StatefulWidget {
   final Duration delay;
   final Offset from;
 
-  /// Delay for the n-th item of a list (capped so long lists stay snappy).
+  // Stagger delay
   static Duration stagger(int i, {int stepMs = 55, int max = 10}) =>
       Duration(milliseconds: stepMs * math.min(i, max));
 
@@ -161,7 +158,7 @@ class _PopInState extends State<PopIn> with SingleTickerProviderStateMixin {
   }
 }
 
-/// Lifts and glows on hover, squishes slightly when pressed.
+// Hover lift
 class HoverLift extends StatefulWidget {
   const HoverLift({
     super.key,
@@ -230,7 +227,7 @@ class _HoverLiftState extends State<HoverLift> {
   }
 }
 
-/// A number that counts up to its value.
+// Count up
 class CountUp extends StatelessWidget {
   const CountUp(this.value, {super.key, required this.style});
   final num value;
@@ -247,7 +244,7 @@ class CountUp extends StatelessWidget {
   }
 }
 
-/// Concentric rings that ripple outward — the app's logo mark.
+// Logo rings
 class PulseRings extends StatefulWidget {
   const PulseRings({super.key, this.size = 44, this.color = AppColors.coral});
   final double size;
@@ -292,7 +289,7 @@ class _RingsPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final c = size.center(Offset.zero);
     final r = size.width / 2;
-    // Three rings, each growing and fading, offset in time.
+    // Rings
     for (var i = 0; i < 3; i++) {
       final p = (t + i / 3) % 1;
       canvas.drawCircle(
@@ -320,7 +317,7 @@ class _RingsPainter extends CustomPainter {
   bool shouldRepaint(_RingsPainter old) => old.t != t || old.color != color;
 }
 
-/// Gently beating scale, used on conflict warnings.
+// Heartbeat
 class Heartbeat extends StatefulWidget {
   const Heartbeat({super.key, required this.child, this.active = true});
   final Widget child;
@@ -349,7 +346,7 @@ class _HeartbeatState extends State<Heartbeat>
     return AnimatedBuilder(
       animation: _c,
       builder: (_, child) {
-        // Two quick beats, then a rest: "ba-dum … ba-dum".
+        // Beat timing
         final t = _c.value;
         final beat = t < 0.14
             ? math.sin(t / 0.14 * math.pi)
@@ -363,8 +360,7 @@ class _HeartbeatState extends State<Heartbeat>
   }
 }
 
-/// Page change: the new page is revealed through a growing circle,
-/// like a bubble expanding from the top-left corner.
+// Page transition
 Widget circleRevealTransition(Widget child, Animation<double> animation) {
   return AnimatedBuilder(
     animation: animation,
@@ -396,7 +392,7 @@ class _CircleClipper extends CustomClipper<Path> {
   bool shouldReclip(_CircleClipper old) => old.t != t;
 }
 
-/// Shows a dialog that bounces in over a blurred background.
+// Dialog animation
 Future<T?> showBubbleDialog<T>(BuildContext context, WidgetBuilder builder) {
   return showGeneralDialog<T>(
     context: context,

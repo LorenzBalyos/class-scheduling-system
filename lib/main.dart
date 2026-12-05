@@ -1,9 +1,4 @@
-// Class Scheduling System
-// John Lorence Valios — BSIT
-//
-// Manages subjects, teachers, rooms, sections and class schedules in a
-// SQLite database, and automatically detects teacher, room and section
-// conflicts.
+// Class Scheduling System - John Lorence Valios, BSIT
 
 import 'package:flutter/material.dart';
 
@@ -35,7 +30,7 @@ class ClassSchedulerApp extends StatelessWidget {
   }
 }
 
-/// Dark, rounded ("bubbly") theme built on the charcoal / coral palette.
+// Theme
 ThemeData _theme() {
   const radius = BorderRadius.all(Radius.circular(18));
   final base = ThemeData(
