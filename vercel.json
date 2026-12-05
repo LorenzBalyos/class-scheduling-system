@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "if [ ! -d flutter ]; then git clone https://github.com/flutter/flutter.git --depth 1 -b 3.47.9; fi && flutter/bin/flutter config --no-analytics && flutter/bin/flutter --version",
+  "buildCommand": "flutter/bin/flutter pub get && flutter/bin/flutter build web --release",
+  "outputDirectory": "build/web",
+  "headers": [
+    {
+      "source": "/sqlite3.wasm",
+      "headers": [{ "key": "Content-Type", "value": "application/wasm" }]
+    }
+  ]
+}
