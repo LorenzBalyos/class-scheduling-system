@@ -49,6 +49,14 @@ Future<void> seedSampleData(DatabaseExecutor db) async {
     ('Andrea Lim', 'ICT'),
     ('Ramon Bautista', 'Business'),
     ('Grace Villanueva', 'MAPEH'),
+    ('Rafael Aquino', 'Mathematics'),
+    ('Bea Ramos', 'Science'),
+    ('Daniel Flores', 'English'),
+    ('Sofia Mercado', 'Filipino'),
+    ('Antonio Pascual', 'Social Studies'),
+    ('Kevin Domingo', 'ICT'),
+    ('Patricia Gomez', 'Business'),
+    ('Mark Salazar', 'MAPEH'),
   ]) {
     final first = name.split(' ').first;
     final last = name.split(' ').last;
@@ -116,7 +124,7 @@ Future<void> seedSampleData(DatabaseExecutor db) async {
     ('ELS', 'Jose', 'B305', 'STEM-A', 'Monday', '10:30', '12:00'),
     ('FABM', 'Ramon', 'A102', 'ABM-A', 'Monday', '10:30', '12:00'),
     ('STATPROB', 'Maria', 'A201', 'HUMSS-A', 'Monday', '10:30', '12:00'),
-    ('EAPP', 'Jerome', 'B302', 'ICT-A', 'Monday', '10:30', '12:00'),
+    ('EAPP', 'Daniel', 'B302', 'ICT-A', 'Monday', '10:30', '12:00'),
     ('UCSP', 'Miguel', 'A105', 'STEM-B', 'Monday', '10:30', '12:00'),
     ('PROG', 'Andrea', 'B301', 'ICT-A', 'Monday', '13:00', '15:00'),
     ('UCSP', 'Miguel', 'A101', 'STEM-A', 'Monday', '13:00', '14:30'),
@@ -126,9 +134,9 @@ Future<void> seedSampleData(DatabaseExecutor db) async {
     ('EAPP', 'Jerome', 'A105', 'STEM-B', 'Tuesday', '07:30', '09:00'),
     ('KOMPAN', 'Carlo', 'A101', 'STEM-A', 'Tuesday', '09:00', '10:30'),
     ('ENTREP', 'Ramon', 'A102', 'ABM-A', 'Tuesday', '09:00', '10:30'),
-    ('STATPROB', 'Maria', 'B302', 'ICT-A', 'Tuesday', '10:30', '12:00'),
+    ('STATPROB', 'Rafael', 'B302', 'ICT-A', 'Tuesday', '10:30', '12:00'),
     ('ELS', 'Jose', 'B305', 'ABM-A', 'Tuesday', '10:30', '12:00'),
-    ('UCSP', 'Miguel', 'A201', 'HUMSS-A', 'Tuesday', '13:00', '14:30'),
+    ('UCSP', 'Antonio', 'A201', 'HUMSS-A', 'Tuesday', '13:00', '14:30'),
     // Room conflict
     ('ORALCOM', 'Ana', 'A101', 'HUMSS-A', 'Tuesday', '10:00', '11:30'),
     // Wednesday
@@ -136,34 +144,34 @@ Future<void> seedSampleData(DatabaseExecutor db) async {
     ('CSS', 'Liza', 'B301', 'ICT-A', 'Wednesday', '07:30', '10:30'),
     ('GENMATH', 'Maria', 'A102', 'ABM-A', 'Wednesday', '09:00', '10:30'),
     ('EAPP', 'Jerome', 'A201', 'HUMSS-A', 'Wednesday', '09:00', '10:30'),
-    ('STATPROB', 'Paolo', 'A105', 'STEM-B', 'Wednesday', '09:00', '10:30'),
-    ('KOMPAN', 'Carlo', 'A102', 'ABM-A', 'Wednesday', '10:30', '12:00'),
+    ('STATPROB', 'Rafael', 'A105', 'STEM-B', 'Wednesday', '09:00', '10:30'),
+    ('KOMPAN', 'Sofia', 'A102', 'ABM-A', 'Wednesday', '10:30', '12:00'),
     ('GENCHEM', 'Kristine', 'B305', 'STEM-B', 'Wednesday', '10:30', '12:00'),
     ('P.E', 'Grace', 'Covered Court', 'STEM-B', 'Wednesday', '13:00', '15:00'),
     // Section conflict
     ('ORALCOM', 'Ana', 'A204', 'STEM-A', 'Wednesday', '08:00', '09:00'),
     // Thursday
     ('UCSP', 'Miguel', 'A105', 'STEM-B', 'Thursday', '07:30', '09:00'),
-    ('CSS', 'Liza', 'B301', 'ICT-A', 'Thursday', '08:00', '11:00'),
+    ('CSS', 'Kevin', 'B301', 'ICT-A', 'Thursday', '08:00', '11:00'),
     ('ELS', 'Jose', 'B305', 'STEM-A', 'Thursday', '08:00', '09:30'),
     ('STATPROB', 'Maria', 'A102', 'ABM-A', 'Thursday', '09:00', '10:30'),
-    ('EAPP', 'Jerome', 'A105', 'STEM-B', 'Thursday', '09:00', '10:30'),
-    ('FABM', 'Ramon', 'A102', 'ABM-A', 'Thursday', '13:00', '14:30'),
+    ('EAPP', 'Daniel', 'A105', 'STEM-B', 'Thursday', '09:00', '10:30'),
+    ('FABM', 'Patricia', 'A102', 'ABM-A', 'Thursday', '13:00', '14:30'),
     // Teacher conflict
     ('STATPROB', 'Maria', 'A201', 'HUMSS-A', 'Thursday', '09:30', '11:00'),
     // Friday
-    ('KOMPAN', 'Carlo', 'A201', 'HUMSS-A', 'Friday', '07:30', '09:00'),
-    ('PHYSCI', 'Kristine', 'B305', 'STEM-B', 'Friday', '07:30', '09:00'),
+    ('KOMPAN', 'Sofia', 'A201', 'HUMSS-A', 'Friday', '07:30', '09:00'),
+    ('PHYSCI', 'Bea', 'B305', 'STEM-B', 'Friday', '07:30', '09:00'),
     ('PROG', 'Andrea', 'B301', 'ICT-A', 'Friday', '09:00', '11:00'),
-    ('ENTREP', 'Ramon', 'A102', 'ABM-A', 'Friday', '09:00', '10:30'),
-    ('UCSP', 'Miguel', 'A101', 'STEM-A', 'Friday', '10:30', '12:00'),
+    ('ENTREP', 'Patricia', 'A102', 'ABM-A', 'Friday', '09:00', '10:30'),
+    ('UCSP', 'Antonio', 'A101', 'STEM-A', 'Friday', '10:30', '12:00'),
     // Saturday
     ('P.E', 'Grace', 'Covered Court', 'STEM-A', 'Saturday', '08:00', '10:00'),
-    ('PROG', 'Andrea', 'B301', 'ICT-A', 'Saturday', '08:00', '11:00'),
-    ('GENCHEM', 'Kristine', 'B305', 'STEM-B', 'Saturday', '08:00', '10:00'),
+    ('PROG', 'Kevin', 'B301', 'ICT-A', 'Saturday', '08:00', '11:00'),
+    ('GENCHEM', 'Bea', 'B305', 'STEM-B', 'Saturday', '08:00', '10:00'),
     ('P.E', 'Grace', 'Covered Court', 'ABM-A', 'Saturday', '10:00', '12:00'),
-    ('P.E', 'Grace', 'Covered Court', 'HUMSS-A', 'Saturday', '13:00', '15:00'),
-    ('P.E', 'Grace', 'Covered Court', 'ICT-A', 'Saturday', '15:00', '17:00'),
+    ('P.E', 'Mark', 'Covered Court', 'HUMSS-A', 'Saturday', '13:00', '15:00'),
+    ('P.E', 'Mark', 'Covered Court', 'ICT-A', 'Saturday', '15:00', '17:00'),
   ]) {
     await db.insert('schedules', {
       'subject_id': s[subj],

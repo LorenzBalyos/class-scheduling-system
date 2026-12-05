@@ -17,7 +17,7 @@ class AppDatabase {
 
   final Database db;
 
-  static const _version = 2;
+  static const _version = 3;
   static const _tables = [
     'schedules',
     'subjects',

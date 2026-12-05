@@ -17,7 +17,7 @@ void main() {
 
   test('sample data loads with exactly three deliberate conflicts', () async {
     expect((await app.subjects()).length, 14);
-    expect((await app.teachers()).length, 12);
+    expect((await app.teachers()).length, 20);
     expect((await app.rooms()).length, 10);
     expect((await app.sections()).length, 5);
     final all = await app.schedules(term: Term.current);

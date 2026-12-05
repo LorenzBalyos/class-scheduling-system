@@ -73,7 +73,7 @@ Deleting a subject, teacher, room or section also deletes the schedules that use
 | Windows | `class_scheduler.db` file (SQLite via FFI) |
 | Android | `class_scheduler.db` file (sqflite) |
 
-The app starts with a **sample Senior High School** for *1st Semester, SY 2026-2027*: 14 subjects (including P.E), 12 teachers (all *Prof.*), 10 rooms in **Building A** (A101–A204), **Building B** (B301–B306, labs) and the **Covered Court**, 5 sections, and 52 classes Monday to **Saturday**. It includes **3 deliberate conflicts** for demonstration. Use **Data → Load sample data / Clear all data** in the sidebar to reset.
+The app starts with a **sample Senior High School** for *1st Semester, SY 2026-2027*: 14 subjects (including P.E), 20 teachers (all *Prof.*), 10 rooms in **Building A** (A101–A204), **Building B** (B301–B306, labs) and the **Covered Court**, 5 sections, and 52 classes Monday to **Saturday**. It includes **3 deliberate conflicts** for demonstration. Use **Data → Load sample data / Clear all data** in the sidebar to reset.
 
 ## Run it
 
